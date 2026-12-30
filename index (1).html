@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Azure Website</title>
+  <meta name="description" content="A simple static website hosted on Azure.">
+  <style>
+    :root {
+      --ink: #14263b;
+      --muted: #506176;
+      --paper: #ffffff;
+      --band: #e9f1f7;
+      --accent: #0b62a8;
+      --line: #c9d7e3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    a { color: var(--accent); }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: var(--ink); text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero { background: var(--band); padding: 88px 0; }
+    h1 {
+      margin: 0 0 16px;
+      max-width: 16ch;
+      font-size: clamp(2.25rem, 6vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .hero p { max-width: 52ch; margin: 0 0 32px; font-size: 1.1875rem; }
+    .button {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .button:hover { background: #084b82; }
+
+    section { padding: 64px 0; }
+    h2 { margin: 0 0 16px; font-size: 1.75rem; line-height: 1.25; }
+    h3 { margin: 0 0 4px; font-size: 1.125rem; }
+    section p { max-width: 62ch; }
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-top: 32px;
+    }
+    .services div { border-top: 2px solid var(--line); padding-top: 16px; }
+    .services p { margin: 0; color: var(--muted); }
+    #contact { border-top: 1px solid var(--line); }
+
+    footer { background: var(--ink); color: #dbe6ef; padding: 24px 0; font-size: 0.9375rem; }
+    footer p { margin: 0; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#home">My Azure Website</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div class="wrap">
+        <h1>Hello from the cloud</h1>
+        <p>This is a simple static website running on Azure. If you can read this, the web server is working.</p>
+        <a class="button" href="#about">About this site</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <p>This site is one HTML file with its styles built in. There is no database and nothing to install, so the server only has to send the page to your browser.</p>
+      </div>
+    </section>
+
+    <!-- Edit the three items below -->
+    <section id="services">
+      <div class="wrap">
+        <h2>Services</h2>
+        <div class="services">
+          <div>
+            <h3>Web hosting</h3>
+            <p>Static pages served from a virtual machine.</p>
+          </div>
+          <div>
+            <h3>Load balancing</h3>
+            <p>Traffic shared across several instances.</p>
+          </div>
+          <div>
+            <h3>Automation</h3>
+            <p>Servers set up with scripts, the same way each time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Replace the email address below, in both places -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Questions? Email <a href="mailto:you@example.com">you@example.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>My Azure Website</p></div>
+  </footer>
+</body>
+</html>
